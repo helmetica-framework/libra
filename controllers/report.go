@@ -11,9 +11,9 @@ import (
 
 const (
 	recordVersion = 1
-	eventCreated  = "created"
-	eventObserved = "observed"
-	eventDeleted  = "deleted"
+	eventCreated  = "create"
+	eventObserved = "observe"
+	eventDeleted  = "delete"
 
 	// keyTimeLayout starts every key, in UTC, so keys sort by time.
 	keyTimeLayout = "2006/01/02/T150405Z"

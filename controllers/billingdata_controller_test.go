@@ -294,7 +294,7 @@ func TestReconcile_RecordBody(t *testing.T) {
 
 	assert.JSONEq(t, `{
 		"version": 1,
-		"event": "created",
+		"event": "create",
 		"observedAt": "2026-10-26T12:00:00Z",
 		"claim": {
 			"apiVersion": "example.io/v1",
