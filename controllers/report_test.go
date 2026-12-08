@@ -46,7 +46,7 @@ func TestEncodeRecord_Observed(t *testing.T) {
 
 	assert.JSONEq(t, `{
 		"version": 1,
-		"event": "observed",
+		"event": "observe",
 		"observedAt": "2026-10-26T12:00:00Z",
 		"claim": {
 			"apiVersion": "example.io/v1",
@@ -70,7 +70,7 @@ func TestEncodeRecord_Deleted(t *testing.T) {
 
 	doc := map[string]any{}
 	require.NoError(t, json.Unmarshal(raw, &doc))
-	assert.Equal(t, "deleted", doc["event"])
+	assert.Equal(t, "delete", doc["event"])
 }
 
 func TestEncodeRecord_EmptySpecWritesEmptyCollections(t *testing.T) {

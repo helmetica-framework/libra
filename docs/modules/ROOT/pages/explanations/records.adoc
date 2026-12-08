@@ -8,10 +8,10 @@ later ones are `observed`.
 |===
 |Event |Key
 
-|`created`, `observed`
+|`create`, `observe`
 |`YYYY/MM/DD/THHMMSSZ_<uid>_<generation>.json`
 
-|`deleted`
+|`delete`
 |`YYYY/MM/DD/THHMMSSZ_<uid>_deleted.json`
 |===
 
@@ -21,7 +21,7 @@ Times are UTC, so keys sort by time. The body:
 ----
 {
   "version": 1,
-  "event": "observed",
+  "event": "observe",
   "observedAt": "2026-10-26T12:00:00Z",
   "claim": {"apiVersion": "example.io/v1", "kind": "Redis", "namespace": "tenant", "name": "my-redis", "uid": "claim-uid"},
   "source": {"namespace": "instance", "name": "sample", "uid": "bd-uid", "generation": 4},
@@ -31,5 +31,5 @@ Times are UTC, so keys sort by time. The body:
 ----
 
 Libra puts the finalizer `libra.helmetica.io/report-deletion` on every
-`BillingData`. On delete it writes the `deleted` record, then removes the
+`BillingData`. On delete it writes the `delete` record, then removes the
 finalizer. If nothing was reported before, it writes nothing.
